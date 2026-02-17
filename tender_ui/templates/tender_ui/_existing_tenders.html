@@ -1,0 +1,27 @@
+<table class="w-full table-auto text-sm border border-purple-300">
+  <thead class="bg-purple-100">
+    <tr>
+      <th>Name</th>
+      <th>Customer</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in tenders %}
+    <tr>
+      <td>{{ t.megaproject_name }}</td>
+      <td>{{ t.customer_company }}</td>
+      <td>
+        <button
+          hx-get="{% url 'tender_prefill_form' slug=t.megaproject_slug %}"
+          hx-target="#form-area"
+          hx-swap="innerHTML"
+          class="text-purple-600 underline"
+        >
+          Use
+        </button>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

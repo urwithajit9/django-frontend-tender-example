@@ -1,0 +1,17 @@
+<h3 class="text-lg font-semibold mb-4">Preview Parsed Data</h3>
+<form method="post" hx-post="{{ submit_url }}" hx-headers='{"Authorization": "Token {{ API_TOKEN }}"}' hx-trigger="submit" hx-target="#modal-content">
+  <table class="w-full table-auto border text-sm mb-4">
+    <thead class="bg-purple-100">
+      <tr>{% for key in records.0.keys %}<th class="px-2 py-1">{{ key|title }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {% for record in records %}
+      <tr>{% for val in record.values %}<td class="px-2 py-1">{{ val }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <input type="hidden" name="records" value='{{ records|json_script:"-"|safe }}'>
+  <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Confirm & Import</button>
+</form>
+

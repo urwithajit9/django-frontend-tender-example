@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto mt-8 p-6 bg-white shadow-md rounded">
+  <h2 class="text-xl font-bold text-purple-700 mb-4">Preview Data</h2>
+  <form id="import-form">
+    <table class="table-auto w-full text-sm border">
+      <thead>
+        <tr class="bg-purple-100">
+          <th>Select</th>
+          {% for key in data.0.keys %}
+            <th>{{ key|capfirst }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+        <tr>
+          <td><input type="checkbox" class="row-checkbox" data-row='{{ row|safe }}'></td>
+          {% for val in row.values %}
+          <td>{{ val }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <button type="button"
+      onclick="submitSelectedRows()"
+      class="mt-4 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">
+      Import Selected
+    </button>
+  </form>
+</div>
+
+<script>
+function submitSelectedRows() {
+  const rows = [];
+  document.querySelectorAll('.row-checkbox:checked').forEach(cb => {
+    rows.push(JSON.parse(cb.dataset.row));
+  });
+  fetch("{% url 'load_products' %}", {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRFToken': '{{ csrf_token }}',
+    },
+    body: JSON.stringify({ rows })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message || 'Imported successfully!');
+    window.location.href = "{% url 'upload_products' %}";
+  });
+}
+</script>
+{% endblock %}

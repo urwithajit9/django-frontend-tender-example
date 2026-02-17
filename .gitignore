@@ -1,0 +1,32 @@
+.env
+# --- Django Core ---
+__pycache__/
+*.py[cod]
+db.sqlite3
+.env
+venv/
+.venv/
+
+# --- Tailwind & Node.js ---
+# Ignore the massive dependencies folder
+node_modules/
+
+# Ignore the build output if you are generating it into a specific static folder
+# (Commonly: theme/static/cfg/dist/ or static/css/dist/)
+/*/static/css/dist/
+/*/static/css/output.css
+
+# Tailwind/PostCSS logs and temp files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# --- Build Tools ---
+.parcel-cache/
+.cache/
+dist/
+
+# --- Static Assets (Optional) ---
+# If you use 'collectstatic' locally, ignore the root staticfiles folder
+/staticfiles/

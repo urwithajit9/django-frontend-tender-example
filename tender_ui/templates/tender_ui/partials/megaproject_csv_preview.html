@@ -1,0 +1,55 @@
+<h2 class="text-xl font-semibold mb-2 text-purple-700">Preview Parsed Data</h2>
+<p class="mb-2 text-gray-600">Please confirm before importing.</p>
+
+<form id="import-form">
+  <div class="overflow-x-auto max-h-[60vh] border rounded mb-4">
+    <table class="table-auto w-full text-sm text-left border">
+      <thead class="bg-purple-100">
+        <tr>
+          {% for col in rows.0.keys %}
+          <th class="px-3 py-2 border">{{ col|capfirst }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for val in row.values %}
+          <td class="px-3 py-2 border">{{ val }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <input type="hidden" name="data" id="csv-data">
+
+  <button type="button" onclick="confirmImport()" class="bg-green-600 text-white px-4 py-2 rounded">
+    Confirm and Import
+  </button>
+</form>
+
+<script>
+  function confirmImport() {
+    const rows = {{ rows|safe }};
+    document.getElementById("csv-data").value = JSON.stringify(rows);
+
+    fetch("{% url 'megaproject_import_csv' %}", {
+      method: "POST",
+      headers: {
+        "X-CSRFToken": "{{ csrf_token }}",
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: "data=" + encodeURIComponent(JSON.stringify(rows))
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "success") {
+        alert("Megaprojects imported successfully!");
+        document.getElementById("modal").classList.add("hidden");
+        location.reload();
+      }
+    });
+  }
+</script>

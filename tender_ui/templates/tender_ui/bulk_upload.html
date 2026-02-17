@@ -1,0 +1,9 @@
+{% extends "tender_ui/base.html" %}
+{% block content %}
+<h2 class="text-xl mb-4 text-purple-700 font-semibold">{{ title }}</h2>
+<form method="post" enctype="multipart/form-data" hx-post="{{ upload_url }}" hx-target="#modal-content">
+  {% csrf_token %}
+  <input type="file" name="csv_file" accept=".csv" required class="mb-4 block">
+  <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded">Upload</button>
+</form>
+{% endblock %}

@@ -1,0 +1,62 @@
+<form
+  id="megaproject-form"
+  hx-post="{% url 'create_megaproject_api' %}"
+  hx-target="#modal"
+  hx-swap="outerHTML"
+  class="space-y-3 bg-white p-4 rounded shadow-md text-sm"
+>
+  <!-- Name -->
+  <div>
+    <label for="name" class="block text-purple-700 mb-1">Name *</label>
+    <input id="name" name="name" type="text" required placeholder="Enter megaproject name"
+      class="w-full border border-purple-300 rounded px-2 py-1" />
+  </div>
+
+  <!-- Location -->
+  <div>
+    <label for="location" class="block text-purple-700 mb-1">Location *</label>
+    <input id="location" name="location" type="text" required placeholder="Enter location"
+      class="w-full border border-purple-300 rounded px-2 py-1" />
+  </div>
+
+  <!-- Sector -->
+  <div>
+    <label for="sector" class="block text-purple-700 mb-1">Sector *</label>
+    <select id="sector" name="sector" required
+      class="w-full border border-purple-300 rounded px-2 py-1">
+      <option value="" disabled selected>Select sector</option>
+      {% for s in sectors %}
+      <option value="{{ s }}">{{ s|capfirst }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- Owner -->
+  <div>
+    <label for="owner" class="block text-purple-700 mb-1">Owner</label>
+    <input id="owner" name="owner" type="text" placeholder="Enter owner name"
+      class="w-full border border-purple-300 rounded px-2 py-1" />
+  </div>
+
+  <!-- Contractor -->
+  <div>
+    <label for="contractor" class="block text-purple-700 mb-1">Contractor</label>
+    <input id="contractor" name="contractor" type="text" placeholder="Enter contractor name"
+      class="w-full border border-purple-300 rounded px-2 py-1" />
+  </div>
+
+  <!-- Expected Completion Year -->
+  <div>
+    <label for="expected_completion_year" class="block text-purple-700 mb-1">Expected Completion Year</label>
+    <input id="expected_completion_year" name="expected_completion_year" type="number" min="2000" max="2100"
+      placeholder="e.g., 2026" class="w-full border border-purple-300 rounded px-2 py-1" />
+  </div>
+
+  <!-- Submit -->
+  <div class="text-right pt-2">
+    <button type="submit"
+      class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-1.5 rounded text-sm font-medium">
+      Add Megaproject
+    </button>
+  </div>
+</form>

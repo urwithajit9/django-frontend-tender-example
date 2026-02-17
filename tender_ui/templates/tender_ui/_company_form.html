@@ -1,0 +1,7 @@
+<div class="bg-white p-6 rounded shadow w-96 mx-auto mt-20">
+  <h3 class="text-lg font-bold mb-4">Add Company</h3>
+  <form hx-post="/crm/company/" hx-target="#modal" hx-swap="outerHTML">
+    <input name="company_name" placeholder="Company Name" class="input w-full mb-2" />
+    <button class="bg-purple-500 text-white px-4 py-2 rounded">Create</button>
+  </form>
+</div>

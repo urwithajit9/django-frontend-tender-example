@@ -1,0 +1,51 @@
+{% extends "tender_ui/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="bg-white shadow-md rounded-lg p-6">
+  <!-- Header with logo and title -->
+  <div class="flex items-center mb-6">
+    {% comment %} <img src="{% static 'tender_ui/img/logo.svg' %}" alt="Logo" class="w-10 h-10 mr-3" /> {% endcomment %}
+    <h1 class="text-3xl font-bold text-purple-700">System Setup Dashboard</h1>
+  </div>
+
+  <p class="text-gray-600 mb-6">
+    Set up your system by managing key entities like Megaprojects, Companies, and Products.
+  </p>
+
+  <div class="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
+    <!-- Megaproject Card -->
+    <a href="{% url 'megaproject_setup' %}" class="bg-purple-50 hover:bg-purple-100 transition rounded-lg p-5 border border-purple-200 shadow-sm flex items-start gap-4">
+      <svg class="w-8 h-8 text-purple-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path d="M3 10h18M3 6h18M3 14h18M3 18h18" />
+      </svg>
+      <div>
+        <h2 class="text-lg font-semibold text-purple-800">Manage Megaprojects</h2>
+        <p class="text-sm text-gray-600">Import, create or update megaprojects.</p>
+      </div>
+    </a>
+
+    <!-- Company Card -->
+    <a href="{% url 'setup_company' %}" class="bg-purple-50 hover:bg-purple-100 transition rounded-lg p-5 border border-purple-200 shadow-sm flex items-start gap-4">
+      <svg class="w-8 h-8 text-purple-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+      </svg>
+      <div>
+        <h2 class="text-lg font-semibold text-purple-800">Manage Companies</h2>
+        <p class="text-sm text-gray-600">Set up customers and end-users.</p>
+      </div>
+    </a>
+
+    <!-- Product Card (Future) -->
+    <div class="bg-gray-100 rounded-lg p-5 border border-gray-200 flex items-start gap-4 opacity-60">
+      <svg class="w-8 h-8 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path d="M9 5h6M9 12h6M9 19h6" />
+      </svg>
+      <div>
+        <h2 class="text-lg font-semibold text-gray-700">Manage Products</h2>
+        <p class="text-sm text-gray-500">Coming soon...</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

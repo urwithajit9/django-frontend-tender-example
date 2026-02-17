@@ -1,0 +1,80 @@
+{% extends "tender_ui/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-6">
+  <div class="w-full max-w-xl bg-white p-8 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-bold text-purple-700 mb-8 text-center">Company Setup</h2>
+
+    <!-- Upload CSV Section -->
+    <div class="border border-purple-300 rounded-lg p-6 mb-8">
+      <div class="flex items-center gap-3 mb-4">
+        <!-- Upload icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12v8m0 0l-4-4m4 4l4-4M4 12h16"/>
+        </svg>
+        <h3 class="text-xl font-semibold text-purple-700">Upload Companies from CSV</h3>
+      </div>
+      <form method="post" enctype="multipart/form-data"
+            hx-post="{% url 'company_bulk_upload' %}"
+            hx-target="#modal-content"
+            class="flex flex-col sm:flex-row sm:items-center gap-4">
+        {% csrf_token %}
+        <input type="file" name="csv_file" accept=".csv" required
+               class="border border-purple-300 rounded px-3 py-2 flex-grow focus:outline-none focus:ring-2 focus:ring-purple-400"/>
+        <button type="submit"
+                class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded transition duration-200 flex items-center gap-2 justify-center">
+          <span>Preview</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12H3m12 0l-4-4m4 4l-4 4"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Manual Add Section -->
+    <div class="border border-purple-300 rounded-lg p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-semibold text-purple-700">Search or Add Company Manually</h3>
+        <button type="button" onclick="toggleCompanyForm()"
+                class="flex items-center gap-2 text-purple-600 hover:text-purple-800 focus:outline-none focus:ring-2 focus:ring-purple-400 rounded">
+          <span id="toggle-text">Show Form</span>
+          <svg id="toggle-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="manual-company-form" method="post"
+            hx-post="/api/crm/companies/search_or_create/"
+            hx-target="#modal-content"
+            class="space-y-4 hidden">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Company Name" required
+               class="w-full border border-purple-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-400"/>
+        <input type="text" name="country" placeholder="Country"
+               class="w-full border border-purple-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-400"/>
+        <input type="text" name="industry" placeholder="Industry"
+               class="w-full border border-purple-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-400"/>
+        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded w-full transition duration-200">Submit</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleCompanyForm() {
+    const form = document.getElementById('manual-company-form');
+    const toggleText = document.getElementById('toggle-text');
+    const toggleIcon = document.getElementById('toggle-icon');
+    form.classList.toggle('hidden');
+    if (form.classList.contains('hidden')) {
+      toggleText.textContent = 'Show Form';
+      toggleIcon.style.transform = 'rotate(0deg)';
+    } else {
+      toggleText.textContent = 'Hide Form';
+      toggleIcon.style.transform = 'rotate(180deg)';
+    }
+  }
+</script>
+{% endblock %}

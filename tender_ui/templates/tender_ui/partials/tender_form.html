@@ -1,0 +1,169 @@
+<form
+  id="tender-form"
+  hx-post="{% url 'create_tender_api' %}"
+  hx-target="#tender-list-container"
+  hx-swap="outerHTML"
+  class="space-y-3 bg-white p-4 rounded shadow-md text-sm"
+>
+  <!-- Megaproject Name -->
+  <div>
+    <label for="megaproject_name" class="block text-purple-700 mb-1">Megaproject Name *</label>
+    <div class="flex gap-2">
+      <input
+        id="megaproject_name"
+        name="megaproject_name"
+        type="text"
+        required
+        placeholder="Enter megaproject name"
+        value="{{ form_data.megaproject_name|default:'' }}"
+        {% if form_data.megaproject_name %}readonly class="flex-grow border border-purple-300 rounded px-2 py-1 bg-gray-100 text-gray-500"{% else %}class="flex-grow border border-purple-300 rounded px-2 py-1"{% endif %}
+      />
+      {% if not form_data.megaproject_name %}
+      <button
+        type="button"
+        hx-get="{% url 'create_megaproject' %}"
+        hx-target="#modal-content"
+        hx-trigger="click"
+        class="text-purple-600 hover:underline font-medium"
+      >
+        + Add
+      </button>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Product Group -->
+  <div>
+    <label for="product_group" class="block text-purple-700 mb-1">Product Name *</label>
+    <input
+      id="product_group"
+      name="product_group"
+      type="text"
+      required
+      placeholder="Enter product name"
+      value="{{ form_data.product_group|default:'' }}"
+      class="w-full border border-purple-300 rounded px-2 py-1"
+    />
+  </div>
+
+<div id="customer_company_wrapper">
+  <label for="customer_company_id" class="block text-purple-700 mb-1">Customer Company *</label>
+  <div class="flex gap-2">
+    <select
+      id="customer_company_id"
+      name="customer_company_id"
+      required
+      class="flex-grow border border-purple-300 rounded px-2 py-1"
+    >
+      <option value="" disabled {% if not form_data.customer_company %}selected{% endif %}>Select company</option>
+      {% for c in companies %}
+      <option value="{{ c.id }}" {% if c.company_name == form_data.customer_company %}selected{% endif %}>{{ c.company_name }}</option>
+      {% endfor %}
+    </select>
+    <button
+      type="button"
+      hx-get="{% url 'create_company' %}"
+      hx-target="#modal-content"
+      hx-trigger="click"
+      class="text-purple-600 hover:underline font-medium"
+    >
+      + Add
+    </button>
+  </div>
+</div>
+
+  <!-- End User Company -->
+  <div>
+    <label for="end_user_company_id" class="block text-purple-700 mb-1">End User Company *</label>
+    <div class="flex gap-2">
+      <select
+        id="end_user_company_id"
+        name="end_user_company_id"
+        required
+        class="flex-grow border border-purple-300 rounded px-2 py-1"
+      >
+        <option value="" disabled {% if not form_data.end_user_company %}selected{% endif %}>Select end user</option>
+        {% for c in companies %}
+        <option value="{{ c.id }}" {% if c.company_name == form_data.end_user_company %}selected{% endif %}>{{ c.company_name }}</option>
+        {% endfor %}
+      </select>
+      <button
+        type="button"
+        hx-get="{% url 'create_company' %}"
+        hx-target="#modal-content"
+        hx-trigger="click"
+        class="text-purple-600 hover:underline font-medium"
+      >
+        + Add
+      </button>
+    </div>
+  </div>
+
+  <!-- Value -->
+  <div>
+    <label for="value" class="block text-purple-700 mb-1">Value (US $) *</label>
+    <input
+      id="value"
+      name="value"
+      type="number"
+      step="0.01"
+      min="0"
+      required
+      placeholder="Enter value"
+      value="{{ form_data.value|default:'' }}"
+      class="w-full border border-purple-300 rounded px-2 py-1"
+    />
+  </div>
+
+  <!-- Expected Award Date -->
+  <div>
+    <label for="expected_award_date" class="block text-purple-700 mb-1">Expected Award Date *</label>
+    <input
+      id="expected_award_date"
+      name="expected_award_date"
+      type="date"
+      required
+      value="{{ form_data.expected_award_date|date:'Y-m-d' }}"
+      class="w-full border border-purple-300 rounded px-2 py-1"
+    />
+  </div>
+
+  <!-- Contract Status -->
+  <div>
+    <label for="initial_status" class="block text-purple-700 mb-1">Contract Status *</label>
+    <select
+      id="initial_status"
+      name="initial_status"
+      required
+      class="w-full border border-purple-300 rounded px-2 py-1"
+    >
+      <option value="" disabled {% if not form_data.initial_status %}selected{% endif %}>Select status</option>
+      {% for key, val in contract_status_choices.items %}
+      <option value="{{ key }}" {% if key == form_data.initial_status %}selected{% endif %}>{{ val }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- Description -->
+  <div>
+    <label for="description" class="block text-purple-700 mb-1">Description *</label>
+    <textarea
+      id="description"
+      name="description"
+      rows="3"
+      required
+      placeholder="Enter tender description"
+      class="w-full border border-purple-300 rounded px-2 py-1 resize-none"
+    >{{ form_data.description|default:'' }}</textarea>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="text-right pt-2">
+    <button
+      type="submit"
+      class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-1.5 rounded text-sm font-medium"
+    >
+      Create Tender
+    </button>
+  </div>
+</form>

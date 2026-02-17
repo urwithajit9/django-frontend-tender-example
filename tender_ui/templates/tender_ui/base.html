@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <script>
+  window.API_TOKEN = "{{ api_token|default:'' }}";
+</script>
+     <script src="{% static 'tender_ui/js/tender.js' %}"></script>
+<head>
+  <meta charset="UTF-8">
+  <title>Tender Management</title>
+  <script src="https://unpkg.com/htmx.org@1.9.2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <div class="max-w-7xl mx-auto p-4">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Global modal container for HTMX content -->
+<div
+  id="modal"
+  class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50"
+>
+
+  <div
+    id="modal-content"
+    class="bg-white max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 rounded shadow-lg"
+  >
+    <button
+      type="button"
+      id="modal-close"
+      class="absolute top-2 right-3 text-gray-600 hover:text-gray-900 font-bold text-xl"
+      aria-label="Close modal"
+    >
+      &times;
+    </button>
+    <!-- HTMX will load modal content here -->
+  </div>
+</div>
+<script>
+document.body.addEventListener('htmx:afterSwap', function(event) {
+  if (event.detail.target && event.detail.target.id === 'modal-content') {
+    document.getElementById('modal').classList.remove('hidden');
+  }
+});
+
+  // Close modal when clicking close button
+  document.getElementById('modal-close').addEventListener('click', function() {
+    document.getElementById('modal').classList.add('hidden');
+    document.getElementById('modal-content').innerHTML = '';
+  });
+
+  // Close modal when clicking outside modal content (on overlay)
+  document.getElementById('modal').addEventListener('click', function(event) {
+    if (event.target.id === 'modal') {
+      this.classList.add('hidden');
+      document.getElementById('modal-content').innerHTML = '';
+    }
+  });
+</script>
+
+</body>
+</html>
